@@ -4,6 +4,25 @@ This page contains a list and description of known n5 metadata dialects.
 
 ## N5-viewer
 
+The n5-viewer metadata style is briefly described [here](https://github.com/saalfeldlab/n5-viewer).
+
+### Dataset-level attributes 
+
+Datasets may contain a `pixelResolution` field that is either
+```json
+"pixelResolution": {
+   "unit": "um",
+   "dimensions": []
+}
+
+```
+or
+```json
+"pixelResolution": []
+```
+Datasets may contain a `downsamplingFactors` field.
+
+
 ## COSEM
 
 The COSEM metadata style is described [here](https://github.com/janelia-cosem/schemas/blob/master/metadata.md#dataset-spatial-metadata).
