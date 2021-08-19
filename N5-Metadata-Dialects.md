@@ -62,3 +62,29 @@ x = (scale[0] * i) + translate[0]
 y = (scale[1] * j) + translate[1]
 z = (scale[2] * k) + translate[2]
 ```
+
+## ImageJ
+
+The ImageJ metadata dialect mirrors the metadata stored in ImageJ's
+[`ImagePlus`](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html) class.  Images of up to five
+dimensions are supported, i.e. 3D, multi-channel, time-series can be described with this dialect.
+This standard does not support multiscale datasets.
+
+### Dataset-level attributes 
+
+* `name`: `string`
+* `fps`: `number` (float)
+* `frameInterval`: `number` (float)
+* `pixelWidth`: `number` (float)
+* `pixelHeight`: `number` (float)
+* `pixelDepth`: `number` (float)
+* `xOrigin`: `number` (float)
+* `yOrigin`: `number` (float)
+* `zOrigin`: `number` (float)
+* `numChannels`: `number` (integer)
+* `numSlices`: `number` (integer)
+* `numFrames`: `number` (integer)
+* `type`: `number` (integer)
+* `unit`: `string`
+* `properties`: `object`
+
