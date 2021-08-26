@@ -22,6 +22,30 @@ or
 ```
 Datasets may contain a `downsamplingFactors` field.
 
+* `pixelResolution`: `number[]` or `object`
+  * physical scale factors  and units (see Physical space)
+* `downsamplingFactors`: `number[]`
+  * factors by which the image is downsampled (see Downsampling)
+
+## BigCat
+
+This metadata specification is used by [BigCat](https://github.com/saalfeldlab/bigcat), the predecessor to [Paintera](https://github.com/saalfeldlab/paintera).
+
+Example
+```json
+{
+    "resolution": [ ],
+    "offset": [ ]
+    "downsamplingFactors": [ ]
+}
+```
+
+* `resolution`: `number[]`
+  * physical scale factors (see Physical space)
+* `offset`: `number[]`
+  * physical translation (see Physical space)
+* `downsamplingFactors`: `number[]`
+  * factors by which the image is downsampled (see Downsampling)
 
 ## COSEM
 
@@ -48,20 +72,10 @@ All fields below must have lengths equal to the dimensionality of the n5 dataset
   * the physical 
   * examples `["nm","nm","nm"]`, `["microns","microns","microns"]`
 * `scale`: `number[]`
-  * physical scale factors (see physical spacing)
+  * physical scale factors (see physical space)
 * `translate`: `number[]`
-  * physical translation (see physical spacing)
+  * physical translation (see physical space)
 
-### Physical spacing
-
-Call the 0th, 1st, and 2nd dimensions of the dataset `i`, `j`, and `k`, respectively.
-Then if `axis: ["x","y","z"]`, then 
-The discrete point at `(i,j,k)`, should be mapped to the physical point `(x,y,z)` as follows:
-```
-x = (scale[0] * i) + translate[0]
-y = (scale[1] * j) + translate[1]
-z = (scale[2] * k) + translate[2]
-```
 
 ## ImageJ
 
@@ -73,18 +87,64 @@ This standard does not support multiscale datasets.
 ### Dataset-level attributes 
 
 * `name`: `string`
+    * The name or title of the image (see [ImagePlus.getTitle](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getTitle())
 * `fps`: `number` (float)
+    * the frames per second (see [Calibration.fps](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#fps))
 * `frameInterval`: `number` (float)
+    * spacing of the tim axis (see [Calibration.frameInterval](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#frameInterval))
 * `pixelWidth`: `number` (float)
+    * pixel spacing of the x axis (see [Calibration.pixelWidth](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#pixelWidth))
+    * corresponds to scale[0] in (Physical space)
 * `pixelHeight`: `number` (float)
+    * pixel spacing of the y axis (see [Calibration.pixelHeight](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#pixelHeight))
+    * corresponds to scale[1] in (Physical space)
 * `pixelDepth`: `number` (float)
+    * pixel spacing of the z axis (see [Calibration.pixelDepth](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#pixelDepth))
+    * corresponds to scale[2] in (Physical space)
 * `xOrigin`: `number` (float)
+    * the origin of the x axis (see [Calibration.xOrigin](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#xOrigin))
+    * corresponds to translate[0] in (Physical space)
 * `yOrigin`: `number` (float)
+    * the origin of the x axis (see [Calibration.yOrigin](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#xOrigin))
+    * corresponds to translate[1] in (Physical space)
 * `zOrigin`: `number` (float)
+    * the origin of the x axis (see [Calibration.zOrigin](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#xOrigin))
+    * corresponds to translate[2] in (Physical space)
 * `numChannels`: `number` (integer)
+    * the number of channels (see [ImagePlus.getNChannels](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getNChannels())
 * `numSlices`: `number` (integer)
+    * the number of z slices (see [ImagePlus.getNSlices](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getNSlices())
 * `numFrames`: `number` (integer)
+    * the number of frames / time points (see [ImagePlus.getNFrames](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getNFrames())
 * `type`: `number` (integer)
+    * the data type of the image (see [ImagePlus.getType](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getType())
 * `unit`: `string`
+    * the physical unit (see [Calibration.getUnit](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#getUnit())
 * `properties`: `object`
+    * the image's properties (see [ImagePlus.getProperties](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#getProperties())
+
+# Concepts
+
+## Physical space
+
+Call the 0th, 1st, and 2nd dimensions of the dataset `i`, `j`, and `k`, respectively.
+Then if `axis: ["x","y","z"]`, then 
+The discrete point at `(i,j,k)`, should be mapped to the physical point `(x,y,z)` as follows:
+```
+x = (scale[0] * i) + translate[0]
+y = (scale[1] * j) + translate[1]
+z = (scale[2] * k) + translate[2]
+```
+
+## Downsampling
+
+The N5-viewer and BigCat dialects assume downsampling is done in a particular way such that it affects both the
+scale and translation of the physical space. Given a `scale` and `downsamplingFactors` discrete coordinates are
+mapped to physical space with:
+```
+x = (scale[0] * downsamplingFactors[0] * i) + (scale[0] * (downsamplingFactors[0] - 1))
+y = (scale[1] * downsamplingFactors[1] * j) + (scale[1] * (downsamplingFactors[1] - 1))
+z = (scale[2] * downsamplingFactors[2] * k) + (scale[2] * (downsamplingFactors[2] - 1))
+```
+similar to the above.
 
