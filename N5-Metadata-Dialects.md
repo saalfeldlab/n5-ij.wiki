@@ -35,7 +35,7 @@ Example
 ```json
 {
     "resolution": [ ],
-    "offset": [ ]
+    "offset": [ ],
     "downsamplingFactors": [ ]
 }
 ```
@@ -105,23 +105,23 @@ This standard does not support multiscale datasets.
     * the origin of the x axis (see [Calibration.xOrigin](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#xOrigin))
     * corresponds to translate[0] in (Physical space)
 * `yOrigin`: `number` (float)
-    * the origin of the x axis (see [Calibration.yOrigin](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#xOrigin))
+    * the origin of the x axis (see [Calibration.yOrigin](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#yOrigin))
     * corresponds to translate[1] in (Physical space)
 * `zOrigin`: `number` (float)
-    * the origin of the x axis (see [Calibration.zOrigin](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#xOrigin))
+    * the origin of the x axis (see [Calibration.zOrigin](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#zOrigin))
     * corresponds to translate[2] in (Physical space)
 * `numChannels`: `number` (integer)
-    * the number of channels (see [ImagePlus.getNChannels](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getNChannels())
+    * the number of channels (see [ImagePlus.getNChannels](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getNChannels()))
 * `numSlices`: `number` (integer)
-    * the number of z slices (see [ImagePlus.getNSlices](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getNSlices())
+    * the number of z slices (see [ImagePlus.getNSlices](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getNSlices()))
 * `numFrames`: `number` (integer)
-    * the number of frames / time points (see [ImagePlus.getNFrames](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getNFrames())
+    * the number of frames / time points (see [ImagePlus.getNFrames](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getNFrames()))
 * `type`: `number` (integer)
-    * the data type of the image (see [ImagePlus.getType](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getType())
+    * the data type of the image (see [ImagePlus.getType](https://imagej.nih.gov/ij/developer/api/ij/ij/ImagePlus.html#getType()))
 * `unit`: `string`
-    * the physical unit (see [Calibration.getUnit](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#getUnit())
+    * the physical unit (see [Calibration.getUnit](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#getUnit()))
 * `properties`: `object`
-    * the image's properties (see [ImagePlus.getProperties](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#getProperties())
+    * the image's properties (see [ImagePlus.getProperties](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#getProperties()))
 
 # Concepts
 
