@@ -122,4 +122,45 @@ Each transformation has a `String:type` property from the below list and defines
 
 Axes may also be tagged with a type that describes the kind of domain (time, space, wavelength, amino-acid residue).
 
+This should be stored in an `axes` field in a datasets attributes. The value of this field must be an array of
+length to the dataset's dimensionality. Each element of the array should be an axis object as described below.
 
+Example:
+
+```json
+"axes": [
+{
+  "label": "x",
+  "type": "space",
+  "unit": "µm"
+},
+{
+  "label": "y",
+  "type": "space",
+  "unit": "µm"
+},
+{
+  "label": "c",
+  "type": "channels",
+  "unit": null
+}
+{
+  "label": "z",
+  "type": "space",
+  "unit": "µm"
+}{
+  "label": "t",
+  "type": "time",
+  "unit": "ms"
+}
+
+```
+
+Each axis object has the following fields:
+
+* `label`: `string`
+    * an arbitrary string label / name for the axis
+* `type`: `string`
+    *  the type of domain of the axis. e.g. ( `space`, `time`,`channel` )
+* `unit`: `string`
+    * the unit of the domain, or one of (`pixel`, `px`, or `null`) if arbitrary or not applicable. e.g. ( `mm`, `microns`, `seconds`)
