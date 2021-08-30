@@ -148,7 +148,8 @@ Example:
   "label": "z",
   "type": "space",
   "unit": "µm"
-}{
+}
+{
   "label": "t",
   "type": "time",
   "unit": "ms"
