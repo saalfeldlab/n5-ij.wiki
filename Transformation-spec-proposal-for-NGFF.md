@@ -125,6 +125,19 @@ Axes may also be tagged with a type that describes the kind of domain (time, spa
 This should be stored in an `axes` field in a datasets attributes. The value of this field must be an array of
 length to the dataset's dimensionality. Each element of the array should be an axis object as described below.
 
+### Proposal A
+
+```json
+"axes": {
+    "labels" : ["x", "y", "c", "z", "t" ],
+    "types" : ["space", "space", "channel", "space", "time" ],
+    "units" : [ "µm", "µm", "pixel", "µm" ]
+}
+```
+
+See https://github.com/ome/ngff/issues/35
+
+### Proposal B
 Example:
 
 ```json
@@ -165,3 +178,84 @@ Each axis object has the following fields:
     *  the type of domain of the axis. e.g. ( `space`, `time`,`channel` )
 * `unit`: `string`
     * the unit of the domain, or one of (`pixel`, `px`, or `null`) if arbitrary or not applicable. e.g. ( `mm`, `microns`, `seconds`)
+
+### Shorthands
+
+#### Unit
+
+`units` are optional. If not provided, assume they are arbitrary "pixel" or discrete units.
+
+#### Type 
+Consider allowing types to be inferred from labels:
+
+| label | type |
+| - | - |
+`x`, `y`, `z`, `X`, `Y`, `Z` | `space`
+`c`, `C` | `channel`
+`t`, `T` | `time`
+`v`, `V` | `vector`
+`m`, `M` | `matrix`
+`theta`, `rho`, `phi` | `angle`
+
+
+As a result, this axis specification:
+
+```json
+"axes": {
+    "labels" : ["x", "y", "c" ],
+}
+```
+
+implies:
+
+```json
+"axes": {
+    "labels" : ["x", "y", "c", "z", "t" ],
+    "types" : ["space", "space", "channel" ],
+    "units" : [ "pixel", "pixel", "pixel" ]
+}
+```
+
+#### Dimensionality
+
+What should assumptions be if no `axes` are specified? Here are some ideas:
+
+2D datasets imply:
+
+```json
+"axes": {
+    "labels" : ["x", "y"],
+    "types" : ["space", "space" ],
+    "units" : [ "pixel", "pixel" ]
+}
+```
+
+3D datasets imply:
+
+```json
+"axes": {
+    "labels" : ["x", "y", "z"],
+    "types" : ["space", "space", "space" ],
+    "units" : [ "pixel", "pixel", "pixel" ]
+}
+```
+
+4D datasets imply:
+
+```json
+"axes": {
+    "labels" : ["x", "y", "z", "c" ],
+    "types" : ["space", "space", "space", "channel" ],
+    "units" : [ "pixel", "pixel", "pixel" ]
+}
+```
+
+5D datasets imply:
+
+```json
+"axes": {
+    "labels" : ["x", "y", "z", "c", "t" ],
+    "types" : ["space", "space", "space", "channel", "time" ],
+    "units" : [ "pixel", "pixel", "pixel", "pixel" ]
+}
+```
