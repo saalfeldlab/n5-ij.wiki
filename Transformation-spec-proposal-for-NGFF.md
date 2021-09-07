@@ -60,6 +60,19 @@ Each transformation has a `String:type` property from the below list and defines
 ```
 </details>
 
+<details>
+<summary>affine (2d) path</summary>
+
+```json
+{
+  "type" : "affine",
+  "path" : "/a/volume/affine_parameters"
+}
+```
+
+where `path` in this container must contain a 1d dataset of length 6.
+</details>
+
 
 <details>
 <summary>affine (3d)</summary>
