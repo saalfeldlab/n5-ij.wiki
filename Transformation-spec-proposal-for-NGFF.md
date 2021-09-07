@@ -125,6 +125,9 @@ Axes may also be tagged with a type that describes the kind of domain (time, spa
 This should be stored in an `axes` field in a datasets attributes. The value of this field must be an array of
 length to the dataset's dimensionality. Each element of the array should be an axis object as described below.
 
+[See here](https://raw.githubusercontent.com/wiki/saalfeldlab/n5-ij/axisTypesExamples.json) for a longer list of
+specifications used for brainstorming.
+
 ### Proposal A
 
 ```json
@@ -178,6 +181,130 @@ Each axis object has the following fields:
     *  the type of domain of the axis. e.g. ( `space`, `time`,`channel` )
 * `unit`: `string`
     * the unit of the domain, or one of (`pixel`, `px`, or `null`) if arbitrary or not applicable. e.g. ( `mm`, `microns`, `seconds`)
+
+### Proposal C
+
+This proposal combines the descriptions of axes and transformations. A benefit of this is that it more clearly
+describes which dimensions can be "mixed" by transformations (see the alternative below). In proposals A and B, the assumption is that
+dimensions of the same type can be "mixed".
+
+```json
+{ "axes": [
+    {
+        "type":"spatial",
+        "labels":["X","Y"],
+        "inputIndexes":[0,1],
+        "outputIndexes":[0,1],
+        "transform": {
+            "type":"affine",
+            "affine":[2.0, 0.0, 10.0,
+                      0.0, 0.5, -5.0 ]
+        },
+        "unit":"nm"
+    },
+    {
+        "type":"channel",
+        "labels":["C"],
+        "inputIndexes":[2],
+        "outputIndexes":[2],
+        "transform": { "type":"identity" }
+    }
+  ]
+}
+```
+
+The `type`, and `label` fields are as above, though here the `label` field is a `String[]`, and gives a name to
+the dimension in the output "world" coordinates.
+
+* `transform` (Optional) : an object describing a *transformation* object 
+    * if not provided, assume the `identity` transformation. 
+* `inputIndexes` (Optional) :
+    * if not provided, assume `[ M+1, M+2, ..., M+N-1]`, where `M` is the largest integer in the `inputIndex`
+      fields for all axes in the list prior to this one, and `N` is the number of dimensions for this axes (length of `labels`).
+      See the "Inferring indexes" section below for examples.
+* `outputIndexes` (Optional) :
+    * if not provided, assume is identical to `inputIndexes`
+
+#### Inferring indexes
+
+<details>
+<summary>Example 1</summary>
+
+```json
+[
+    {
+        "type":"spatial",
+        "labels":["X","Y"],
+        "unit":"nm"
+    },
+    {
+        "type":"channel",
+        "labels":["C"],
+    }
+]
+```
+
+implies
+
+```json
+[
+    {
+        "type":"spatial",
+        "labels":["X","Y"],
+        "unit":"nm"
+        "inputIndexes":[0,1],
+        "outputIndexes":[0,1],
+    },
+    {
+        "type":"channel",
+        "labels":["C"],
+        "inputIndexes":[2],
+        "outputIndexes":[2],
+    }
+]
+```
+
+</details>
+
+<details>
+<summary>Example 2</summary>
+
+```json
+[
+    {
+        "type":"channel",
+        "labels":["C"],
+    },
+    {
+        "type":"spatial",
+        "labels":["X","Y"],
+        "unit":"nm"
+    }
+]
+```
+
+implies
+
+```json
+[
+    {
+        "type":"channel",
+        "labels":["C"],
+        "inputIndexes":[0],
+        "outputIndexes":[0],
+    },
+    {
+        "type":"spatial",
+        "labels":["X","Y"],
+        "unit":"nm"
+        "inputIndexes":[1,2],
+        "outputIndexes":[1,2],
+    }
+]
+```
+
+</details>
+
 
 ### Shorthands
 
