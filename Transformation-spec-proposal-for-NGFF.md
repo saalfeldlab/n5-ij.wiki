@@ -131,7 +131,7 @@ length to the dataset's dimensionality. Each element of the array should be an a
 "axes": {
     "labels" : ["x", "y", "c", "z", "t" ],
     "types" : ["space", "space", "channel", "space", "time" ],
-    "units" : [ "µm", "µm", "pixel", "µm" ]
+    "units" : [ "µm", "µm", "pixel", "µm", "ms" ]
 }
 ```
 
