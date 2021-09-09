@@ -199,7 +199,11 @@ Each axis object has the following fields:
 
 This proposal combines the descriptions of axes and transformations. A benefit of this is that it more clearly
 describes which dimensions can be "mixed" by transformations (see the alternative below). In proposals A and B, the assumption is that
-dimensions of the same type can be "mixed".
+dimensions of the same type can be "mixed".  
+
+To be precise, "mixed" means it is possible to interpolate between those dimensions. It also suggests that a
+flag should indicate whether interpolation is allowed within an axis, i.e., whether its domain is continuous or
+discrete (see the "Axis types and Interpolation" section below).
 
 ```json
 { "axes": [
@@ -217,6 +221,7 @@ dimensions of the same type can be "mixed".
     },
     {
         "type":"channel",
+        "discrete" : true,
         "labels":["C"],
         "inputIndexes":[2],
         "outputIndexes":[2],
@@ -237,6 +242,7 @@ the dimension in the output "world" coordinates.
       See the "Inferring indexes" section below for examples.
 * `outputIndexes` (Optional) :
     * if not provided, assume is identical to `inputIndexes`
+
 
 #### Inferring indexes
 
@@ -289,7 +295,7 @@ implies
         "labels":["C"],
     },
     {
-        "type":"spatial",
+        "type":"space",
         "labels":["X","Y"],
         "unit":"nm"
     }
@@ -307,7 +313,7 @@ implies
         "outputIndexes":[0],
     },
     {
-        "type":"spatial",
+        "type":"space",
         "labels":["X","Y"],
         "unit":"nm"
         "inputIndexes":[1,2],
@@ -317,6 +323,17 @@ implies
 ```
 
 </details>
+
+#### Axis types and Interpolation
+
+Specifying the type (continuous / discrete) of the domain indicates which axes may be interpolated, which may be
+jointly interpolated, and how that interpolation should occur.
+
+* An axis may be interpolated if it's domain is not discrete.
+    * example: "angle" axes should be circularly interpolated
+* Two axes may be jointly interpolated ("mixed") if they 
+    * The `type`s the both axes are equal.
+    * They're part of an axis group (as `X` and `Y` above), which implies they share a `type`.
 
 
 ### Shorthands
