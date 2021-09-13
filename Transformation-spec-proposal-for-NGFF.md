@@ -353,7 +353,7 @@ as are the the [defaults for xarray](https://xarray.pydata.org/en/stable/generat
         "type":"affine",
         "affine":[2.0, 0.0, 0.0, 10.0,
                   0.0, 0.5, 0.0 -5.0,
-                  0.0, 0.0, 1.1 0.1 ]
+                  0.0, 0.0, 1.1 0.1 ],
         "inputs": [
             { 
                 "label" : "dim_0",
