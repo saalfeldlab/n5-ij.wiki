@@ -172,18 +172,17 @@ Example:
   "label": "c",
   "type": "channels",
   "unit": null
-}
+},
 {
   "label": "z",
   "type": "space",
   "unit": "µm"
-}
+},
 {
   "label": "t",
   "type": "time",
   "unit": "ms"
 }
-
 ```
 
 Each axis object has the following fields:
@@ -205,17 +204,22 @@ To be precise, "mixed" means it is possible to interpolate between those dimensi
 flag should indicate whether interpolation is allowed within an axis, i.e., whether its domain is continuous or
 discrete (see the "Axis types and Interpolation" section below).
 
+The example below shows an example that motivates the `inputIndexes` and `outputIndexes` fields. ImageJ's
+`ImagePlus` stores dimensions in the `XYCZ` order, but if these dimensions are stored as `XYZC` order
+in the storage container, then a permutation is necessary: a feature that these fields enable.
+
 ```json
 { "axes": [
     {
         "type":"spatial",
-        "labels":["X","Y"],
-        "inputIndexes":[0,1],
-        "outputIndexes":[0,1],
+        "labels":["X","Y","Z"],
+        "inputIndexes":[0,1,2],
+        "outputIndexes":[0,1,3],
         "transform": {
             "type":"affine",
-            "affine":[2.0, 0.0, 10.0,
-                      0.0, 0.5, -5.0 ]
+            "affine":[2.0, 0.0, 0.0, 10.0,
+                      0.0, 0.5, 0.0 -5.0,
+                      0.0, 0.0, 1.1 0.1 ]
         },
         "unit":"nm"
     },
@@ -223,7 +227,7 @@ discrete (see the "Axis types and Interpolation" section below).
         "type":"channel",
         "discrete" : true,
         "labels":["C"],
-        "inputIndexes":[2],
+        "inputIndexes":[3],
         "outputIndexes":[2],
         "transform": { "type":"identity" }
     }
@@ -334,6 +338,81 @@ jointly interpolated, and how that interpolation should occur.
 * Two axes may be jointly interpolated ("mixed") if they 
     * The `type`s the both axes are equal.
     * They're part of an axis group (as `X` and `Y` above), which implies they share a `type`.
+
+
+### Proposal D
+
+Proposal C associates a transformation with every axis (or group of axes). This proposal associates
+transformations with input and output axes.  A convenient (necessary?) addition to make this clear 
+is to give identities to the "raw" or "data" axis dimensions.  In this example we name these `dim_$i`,
+as are the the [defaults for xarray](https://xarray.pydata.org/en/stable/generated/xarray.DataArray.html).
+
+```json
+{ "transforms" : [
+    {
+        "type":"affine",
+        "affine":[2.0, 0.0, 0.0, 10.0,
+                  0.0, 0.5, 0.0 -5.0,
+                  0.0, 0.0, 1.1 0.1 ]
+        "inputs": [
+            { 
+                "label" : "dim_0",
+                "type" : "data",
+                "index" : 0,
+                "unit" : null
+            },
+            { 
+                "label" : "dim_1",
+                "type" : "data",
+                "index" : 1,
+                "unit" : null
+            },
+            { 
+                "label" : "dim_2",
+                "type" : "data",
+                "index" : 2,
+                "unit" : null
+            }
+        ],
+        "outputs":[
+            { 
+                "label" : "x",
+                "type" : "space",
+                "unit" : "um"
+            },
+            { 
+                "label" : "y",
+                "type" : "space",
+                "unit" : "um"
+            },
+            { 
+                "label" : "z",
+                "type" : "space",
+                "unit" : "um"
+            }
+        ]
+    },
+    {
+        "type":"identity",
+        "inputs":[
+            { 
+                "label" : "dim_3",
+                "type" : "data",
+                "index" : 3,
+                "unit" : null
+            }
+        ],
+        "outputs":[
+            { 
+                "label" : "c",
+                "type" : "channel",
+                "unit" : null
+            }
+        ]
+    }
+]
+}
+```
 
 
 ### Shorthands
