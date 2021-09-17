@@ -345,16 +345,19 @@ jointly interpolated, and how that interpolation should occur.
 Proposal C associates a transformation with every axis (or group of axes). This proposal associates
 transformations with input and output axes.  A convenient (necessary?) addition to make this clear 
 is to give identities to the "raw" or "data" axis dimensions.  In this example we name these `dim_$i`,
-as are the the [defaults for xarray](https://xarray.pydata.org/en/stable/generated/xarray.DataArray.html).
+as are the [defaults for xarray](https://xarray.pydata.org/en/stable/generated/xarray.DataArray.html).
+
+In the examples below, we assume the data are stored in `XYZC` order and are permuted to `XYCZ` order in
+order to be imported into ImageJ (similar to the Proposal C examples).
 
 ```json
 { "transforms" : [
     {
-        "type":"affine",
-        "affine":[2.0, 0.0, 0.0, 10.0,
-                  0.0, 0.5, 0.0 -5.0,
-                  0.0, 0.0, 1.1 0.1 ],
-        "inputs": [
+        "type" : "affine",
+        "affine" : [2.0, 0.0, 0.0, 10.0,
+                    0.0, 0.5, 0.0 -5.0,
+                    0.0, 0.0, 1.1 0.1 ],
+        "inputs" : [
             { 
                 "label" : "dim_0",
                 "type" : "data",
@@ -374,7 +377,7 @@ as are the the [defaults for xarray](https://xarray.pydata.org/en/stable/generat
                 "unit" : null
             }
         ],
-        "outputs":[
+        "outputs" : [
             { 
                 "label" : "x",
                 "type" : "space",
@@ -394,7 +397,7 @@ as are the the [defaults for xarray](https://xarray.pydata.org/en/stable/generat
     },
     {
         "type":"identity",
-        "inputs":[
+        "inputs" : [
             { 
                 "label" : "dim_3",
                 "type" : "data",
@@ -402,7 +405,7 @@ as are the the [defaults for xarray](https://xarray.pydata.org/en/stable/generat
                 "unit" : null
             }
         ],
-        "outputs":[
+        "outputs" : [
             { 
                 "label" : "c",
                 "type" : "channel",
@@ -413,6 +416,58 @@ as are the the [defaults for xarray](https://xarray.pydata.org/en/stable/generat
 ]
 }
 ```
+
+#### Other considerations and options
+
+Consider labeling the data axes outside the list of transformations, like this:
+
+
+```json
+dataAxes: [
+    { "label" : "i", },
+    { "label" : "j", },
+    { "label" : "k", },
+    { "label" : "l", }
+],
+outputAxes: [
+    { 
+        "label" : "x",
+        "type" : "space",
+        "unit" : "um"
+    },
+    { 
+        "label" : "y",
+        "type" : "space",
+        "unit" : "um"
+    },
+    { 
+        "label" : "c",
+        "type" : "channel",
+        "unit" : null
+    },
+    { 
+        "label" : "z",
+        "type" : "space",
+        "unit" : "um"
+    }
+],
+"transforms" : [
+    {
+        "type" : "affine",
+        "affine" : [2.0, 0.0, 0.0, 10.0,
+                    0.0, 0.5, 0.0 -5.0,
+                    0.0, 0.0, 1.1 0.1 ],
+        inputs : [ "i", "j", "l" ],
+        outputs : [ "x", "y", "z" ]
+    },
+    {
+        "type" : "identity"
+        inputs : [ "k" ],
+        outputs : [ "c" ]
+    }
+]
+```
+
 
 
 ### Shorthands
