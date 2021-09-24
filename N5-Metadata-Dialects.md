@@ -123,6 +123,46 @@ This standard does not support multiscale datasets.
 * `properties`: `object`
     * the image's properties (see [ImagePlus.getProperties](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#getProperties()))
 
+## Ome-Ngff
+
+This information refers to [Version 0.3 of the ome-ngff specification](https://ngff.openmicroscopy.org/0.3/).o
+
+### Multiscale metadata example
+
+Example:
+
+```json
+{
+    "multiscales": [
+        {
+            "axes": [ "z", "y", "x" ],
+            "datasets": [
+                { "path": "s0" },
+                { "path": "s1" },
+                { "path": "s2" }
+            ],
+            "metadata": {
+                "order": 0,
+                "preserve_range": true,
+                "scale": [ 0.5, 0.5, 0.5 ]
+            },
+            "name": "zyx",
+            "type": "skimage.transform._warps.rescale",
+            "version": "0.3"
+        }
+    ]
+}
+```
+
+In this example the dataset pixel scales are:
+
+* `s0` : `[1.0, 1.0, 1.0]`
+* `s1` : `[2.0, 2.0, 2.0]`
+* `s2` : `[4.0, 4.0, 4.0]`
+
+All of these scales are at arbitrary (pixel) units.
+
+
 # Concepts
 
 ## Physical space
