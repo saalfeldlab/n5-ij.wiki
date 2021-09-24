@@ -457,13 +457,13 @@ outputAxes: [
         "affine" : [2.0, 0.0, 0.0, 10.0,
                     0.0, 0.5, 0.0 -5.0,
                     0.0, 0.0, 1.1 0.1 ],
-        inputs : [ "i", "j", "l" ],
-        outputs : [ "x", "y", "z" ]
+        "inputs" : [ "i", "j", "l" ],
+        "outputs" : [ "x", "y", "z" ]
     },
     {
-        "type" : "identity"
-        inputs : [ "k" ],
-        outputs : [ "c" ]
+        "type" : "identity",
+        "inputs" : [ "k" ],
+        "outputs" : [ "c" ]
     }
 ]
 ```
