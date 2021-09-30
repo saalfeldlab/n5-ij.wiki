@@ -1,0 +1,240 @@
+{
+  "attributes": {
+    "n5": "2.5.1"
+  },
+  "children": {
+    "cosem_ms": {
+      "attributes": {},
+      "children": {
+        "s0": {
+          "attributes": {
+            "transform": {
+              "axes": [ "z", "y", "x" ],
+              "scale": [ 32, 32, 32 ],
+              "translate": [ 21, 21, 21 ],
+              "units": [ "nm", "nm", "nm" ]
+            },
+            "dataType": "uint16",
+            "compression": {
+              "type": "gzip",
+              "level": -1
+            },
+            "blockSize": [ 32, 32, 32 ],
+            "dimensions": [ 512, 512, 260 ]
+          },
+          "children": {}
+        },
+        "s1": {
+          "attributes": {
+            "transform": {
+              "axes": [ "z", "y", "x" ],
+              "scale": [ 64, 64, 64 ],
+              "translate": [ 28, 28, 28 ],
+              "units": [ "nm", "nm", "nm" ]
+            },
+            "dataType": "uint16",
+            "compression": {
+              "type": "gzip",
+              "level": -1
+            },
+            "blockSize": [ 16, 16, 16 ],
+            "dimensions": [ 256, 256, 129 ]
+          },
+          "children": {}
+        },
+        "s2": {
+          "attributes": {
+            "transform": {
+              "axes": [ "z", "y", "x" ],
+              "scale": [ 128, 128, 128 ],
+              "translate": [ 35, 35, 35 ],
+              "units": [ "nm", "nm", "nm" ]
+            },
+            "dataType": "uint16",
+            "compression": {
+              "type": "gzip",
+              "level": -1
+            },
+            "blockSize": [ 32, 32, 32 ],
+            "dimensions": [ 128, 128, 65 ]
+          },
+          "children": {}
+        }
+      }
+    },
+    "n5v_pr": {
+      "attributes": {
+        "pixelResolution": {
+          "dimensions": [ 1.5, 1.5, 1.5 ],
+          "unit": "mm"
+        },
+        "dataType": "uint16",
+        "compression": {
+          "type": "gzip",
+          "level": -1
+        },
+        "blockSize": [ 16, 16, 16 ],
+        "dimensions": [ 256, 256, 129 ]
+      },
+      "children": {}
+    },
+    "n5v_pra": {
+      "attributes": {
+        "pixelResolution": [ 1.5, 1.5, 1.5 ],
+        "dataType": "uint16",
+        "compression": {
+          "type": "gzip",
+          "level": -1
+        },
+        "blockSize": [ 16, 16, 16 ],
+        "dimensions": [ 256, 256, 129 ]
+      },
+      "children": {}
+    },
+    "cosem": {
+      "attributes": {
+        "transform": {
+          "axes": [ "z", "y", "x" ],
+          "scale": [ 64, 64, 64 ],
+          "translate": [ 28, 28, 28 ],
+          "units": [ "nm", "nm", "nm" ]
+        },
+        "dataType": "uint16",
+        "compression": {
+          "type": "gzip",
+          "level": -1
+        },
+        "blockSize": [ 16, 16, 16 ],
+        "dimensions": [ 256, 256, 129 ]
+      },
+      "children": {}
+    },
+    "n5v_ds": {
+      "attributes": {
+        "downsamplingFactors": [ 2, 2, 2 ],
+        "dataType": "uint16",
+        "compression": {
+          "type": "gzip",
+          "level": -1
+        },
+        "blockSize": [ 16, 16, 16 ],
+        "dimensions": [ 256, 256, 129 ]
+      },
+      "children": {}
+    },
+    "n5v_pr-ds": {
+      "attributes": {
+        "pixelResolution": {
+          "dimensions": [ 1.5, 1.5, 1.5 ],
+          "unit": "mm"
+        },
+        "downsamplingFactors": [ 2, 2, 2 ],
+        "dataType": "uint16",
+        "compression": {
+          "type": "gzip",
+          "level": -1
+        },
+        "blockSize": [ 16, 16, 16 ],
+        "dimensions": [ 256, 256, 129 ]
+      },
+      "children": {}
+    },
+    "n5v_pra-ds": {
+      "attributes": {
+        "pixelResolution": [ 1.5, 1.5, 1.5 ],
+        "downsamplingFactors": [ 2, 2, 2 ],
+        "dataType": "uint16",
+        "compression": {
+          "type": "gzip",
+          "level": -1
+        },
+        "blockSize": [ 16, 16, 16 ],
+        "dimensions": [ 256, 256, 129 ]
+      },
+      "children": {}
+    },
+    "c0": {
+      "attributes": {},
+      "children": {
+        "s0": {
+          "attributes": {
+            "transform": {
+              "scale": [ 7, 11, 13 ],
+              "translate": [ 2, 3, 5 ],
+              "units": [ "mm", "mm", "mm" ],
+              "axes": [ "x", "y", "z" ]
+            },
+            "pixelResolution": {
+              "dimensions": [ 1.5, 1.5, 1.5 ],
+              "unit": "mm"
+            },
+            "downsamplingFactors": [ 1, 1, 1 ],
+            "dataType": "uint16",
+            "compression": {
+              "type": "gzip",
+              "level": -1
+            },
+            "blockSize": [ 16, 16, 16 ],
+            "dimensions": [ 256, 256, 129 ]
+          },
+          "children": {}
+        },
+        "s1": {
+          "attributes": {
+            "transform": {
+              "scale": [ 14, 22, 26 ],
+              "translate": [ 3, 4.5, 7.5 ],
+              "units": [ "mm", "mm", "mm" ],
+              "axes": [ "x", "y", "z" ]
+            },
+            "pixelResolution": {
+              "dimensions": [ 1.5, 1.5, 1.5 ],
+              "unit": "mm"
+            },
+            "downsamplingFactors": [ 2, 2, 2 ],
+            "dataType": "uint16",
+            "compression": {
+              "type": "gzip",
+              "level": -1
+            },
+            "blockSize": [ 16, 16, 16 ],
+            "dimensions": [ 128, 128, 64 ]
+          },
+          "children": {}
+        }
+      }
+    },
+    "others": {
+      "attributes": {},
+      "children": {
+        "res": {
+          "attributes": {
+            "res": [ 1.5, 1.5, 1.5 ],
+            "dataType": "uint16",
+            "compression": {
+              "type": "gzip",
+              "level": -1
+            },
+            "blockSize": [ 16, 16, 16 ],
+            "dimensions": [ 256, 256, 129 ]
+          },
+          "children": {}
+        },
+        "resOff": {
+          "attributes": {
+            "res": [ 1.5, 1.5, 1.5 ],
+            "dataType": "uint16",
+            "compression": {
+              "type": "gzip",
+              "level": -1
+            },
+            "blockSize": [ 16, 16, 16 ],
+            "off": [ 12.3, 12.3, 12.3 ],
+            "dimensions": [ 256, 256, 129 ]
+          },
+          "children": {}
+        }
+      }
+    }
+  }
+}
