@@ -1,5 +1,3 @@
-# N5 Container Tree
-
 A container tree represents the metadata for all groups and datasets in a container. This structure is useful
 for metadata translation when the translation method needs 
 
@@ -10,7 +8,7 @@ container.  Each node is a json object with two keys: `attributes` and `children
 
 ```json
 {
-    "attributes": {}
+    "attributes": {},
     "children" : {}
 }
 ```
@@ -38,13 +36,13 @@ we use the json:
     "children" : {
         "c0" : {
             "children" : {
-                "s0" : { "children" : {} }
+                "s0" : { "children" : {} },
                 "s1" : { "children" : {} }
             }
-        }
+        },
         "c1" : {
             "children" : {
-                "s0" : { "children" : {} }
+                "s0" : { "children" : {} },
                 "s1" : { "children" : {} }
             }
         }
@@ -56,10 +54,10 @@ adding the `"attributes"` we get:
 
 ```json
 {
-    "attributes" {},
+    "attributes" : {},
     "children" : {
         "c0" : {
-            "attributes" {},
+            "attributes" : {},
             "children" : {
                 "s0" : { 
                     "attributes" : {},
@@ -72,7 +70,7 @@ adding the `"attributes"` we get:
             }
         },
         "c1" : {
-            "attributes" {},
+            "attributes" : {},
             "children" : {
                 "s0" : { 
                     "attributes" : {},
