@@ -42,6 +42,8 @@ Example
 
 * `resolution`: `number[]`
   * physical scale factors (see Physical space)
+  * is optional. If not present, the value of `resolution` at the highest level should be assumed.
+  * specifies the resolution of the highest resolution (i.e., if present, its value should be identical for all scale levels)
 * `offset`: `number[]`
   * physical translation (see Physical space)
 * `downsamplingFactors`: `number[]`
