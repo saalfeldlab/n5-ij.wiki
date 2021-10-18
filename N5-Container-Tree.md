@@ -113,3 +113,64 @@ The structure of the container
         ├─ res
         └─ resOff 
 ```
+
+
+## For developers
+
+### Creating from an existing container
+
+The static method `ContainerMetadataNode.build` creates a `ContainerMetadataNode` from a given n5 container.
+
+```java
+// returns the root node 
+ContainerMetadataNode root = ContainerMetadataNode.build(n5, n5.getGson());
+
+// returns the subTree with c0 as the root
+ContainerMetadataNode c0SubTree = ContainerMetadataNode.build(n5, "c0", n5.getGson());
+```
+
+see below for more information on sub-trees.
+
+### Writing the tree to an n5 container
+
+`ContainerMetadataWriter` enables 
+
+```
+N5Writer n5 = // some n5 writer
+ContainerMetadataNode root = // some metadata tree
+ContainerMetadataWriter containerWriter = new ContainerMetadataWriter( n5, root );
+
+// write all the attributes in root to n5's container
+// overwrites attributes in n5 that are also present in root
+// but does not remove attributes in n5 not in root
+containerWriter.writeAllAttributes();  
+
+// writes all attributes in the group or dataset at path "cosem" 
+containerWriter.writeAllAttributes("cosem");
+
+// write the "transform" attributes in the group or dataset at path "cosem" 
+// if the attribute is present in the tree.
+containerWriter.writeAllAttributes("cosem", "transform");
+
+```
+
+
+### N5Writer
+
+`ContainerMetadataNode`s implement `N5Writer`, but only methods related to getting / setting attributes are functional (methods related to reading / writing data blocks do nothing).
+
+### Sub-tree behavior
+
+```java
+ContainerMetadataNode root = // the root
+
+// c0Node is the subtree containing the c0 node and all its descendents 
+ContainerMetadataNode c0Node  = root.getNode("c0");
+
+// operations on c0's children work, and use the full-path
+c0Node.setAttribute("c0/s0", "myAttribute","the-value-of-myAttribute");
+c0Node.getAttribute("c0/s0", "myAttribute", String.class);
+
+// but operations other parts of the tree do not
+c0Node.setAttribute("cosem", "myAttribute","the-value-of-myAttribute"); // does nothing
+```
