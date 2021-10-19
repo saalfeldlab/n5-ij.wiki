@@ -133,7 +133,8 @@ see below for more information on sub-trees.
 
 ### Writing the tree to an n5 container
 
-`ContainerMetadataWriter` enables 
+`ContainerMetadataWriter` enables the writing of attributes stored in a `ContainerMetadataNode` tree
+to another n5 container.
 
 ```
 N5Writer n5 = // some n5 writer
