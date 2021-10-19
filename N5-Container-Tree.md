@@ -155,7 +155,6 @@ containerWriter.writeAllAttributes("cosem", "transform");
 
 ```
 
-
 ### N5Writer
 
 `ContainerMetadataNode`s implement `N5Writer`, but only methods related to getting / setting attributes are functional (methods related to reading / writing data blocks do nothing).
@@ -175,3 +174,9 @@ c0Node.getAttribute("c0/s0", "myAttribute", String.class);
 // but operations other parts of the tree do not
 c0Node.setAttribute("cosem", "myAttribute","the-value-of-myAttribute"); // does nothing
 ```
+
+### Translating with Jq
+
+Jq functions can be applied to metadata trees to modify / add metadata, enabling chaning from one metadata dialect to another, for example. `TreeTranslation` provides this functionality.
+
+
