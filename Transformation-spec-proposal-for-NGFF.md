@@ -423,13 +423,13 @@ Consider labeling the data axes outside the list of transformations, like this:
 
 
 ```json
-dataAxes: [
+"dataAxes" : [
     { "label" : "i", },
     { "label" : "j", },
     { "label" : "k", },
     { "label" : "l", }
 ],
-outputAxes: [
+"outputAxes" : [
     { 
         "label" : "x",
         "type" : "space",
@@ -443,7 +443,7 @@ outputAxes: [
     { 
         "label" : "c",
         "type" : "channel",
-        "unit" : null
+        "unit" : "none"
     },
     { 
         "label" : "z",
@@ -468,6 +468,77 @@ outputAxes: [
 ]
 ```
 
+Or we could forget about the "dataAxes" and go with indexes of the input like this:
+
+```json
+"transforms" : [
+    {
+        "type" : "affine",
+        "affine" : [2.0, 0.0, 0.0, 10.0,
+                    0.0, 0.5, 0.0 -5.0,
+                    0.0, 0.0, 1.1 0.1 ],
+        "inputIndexes" : [ 0, 1, 2 ],
+        "outputs" : [ "x", "y", "z" ]
+    },
+    {
+        "type" : "identity",
+        "inputIndexes" : [ 3 ],
+        "outputs" : [ "c" ]
+    }
+]
+```
+
+where the types of the axes are inferred.
+
+How should we handle cases in which transforms are applied to non-sequential axes, 
+`XYCZ`, for example.
+
+
+```json
+"transforms" : [
+    {
+        "type" : "affine",
+        "affine" : [2.0, 0.0, 0.0, 10.0,
+                    0.0, 0.5, 0.0 -5.0,
+                    0.0, 0.0, 1.1 0.1 ],
+        "inputIndexes" : [ 0, 1, 3 ],
+        "outputs" : [ "x", "y", "z" ]
+    },
+    {
+        "type" : "identity",
+        "inputIndexes" : [ 2 ],
+        "outputs" : [ "c" ]
+    }
+]
+```
+
+The default output axes should be the same as the input axes, specifically `XYCZ`.
+Consider allowing overriding the defaults with an `outputIndexes` attribute.
+For example, this specification:
+
+
+```json
+"transforms" : [
+    {
+        "type" : "identity",
+        "inputIndexes" : [ 0, 1, 3 ],
+        "outputIndexes" : [ 2, 1, 0 ],
+        "outputs" : [ "x", "y", "z" ]
+    },
+    {
+        "type" : "identity",
+        "inputIndexes" : [ 2 ],
+        "outputIndexes" : [ 3 ],
+        "outputs" : [ "c" ]
+    }
+]
+```
+
+converts `XYCZ` to `ZYXC`, since it's index mapping is 
+* `0 -> 2`
+* `1 -> 1` 
+* `3 -> 0` 
+* `2 -> 3` 
 
 
 ### Shorthands
