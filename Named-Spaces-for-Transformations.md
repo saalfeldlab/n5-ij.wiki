@@ -27,3 +27,6 @@ that maps `T: k -> t`. In this case, because the input / output dimensions are o
 This is not the case in general though - if dimensions are mixed, then order matters. Having a sequence of transforms is a useful thing.
 
 Another case to consider - order will matter when performing gamma transforms of color followed by Linear interpolation over space, even though the dimensions these transforms work on are orthogonal. 
+
+# See also
+* https://github.com/ome/ngff/pull/63#discussion_r729998007
