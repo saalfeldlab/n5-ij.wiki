@@ -30,7 +30,7 @@ This general case is terrible because any attribute change could have arbitraril
 
 ### Proposal
 
-Have a convention for translation such that any translation with non-local effects
+Have a convention for translation such that any translation with non-local effects must write a _temporary attribute_ that indicates the paths that are or can be affected
+by a write to an attribute at a path. Effectively, it must provide 
 
-
-
+* _temporary attributes_ are written to the translated / inverse translated (?) tree but will not be written to the "actual" container.
