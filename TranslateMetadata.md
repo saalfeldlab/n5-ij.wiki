@@ -225,7 +225,7 @@ to this output:
 
 #### N5Viewer
 
-##### [`isN5v`]
+##### `isN5v`
 
 Returns true when called from a tree node that has metadata in n5 viewers metadata dialect.
 
@@ -256,7 +256,7 @@ Output 2:
 
 </details>
 
-##### [`n5vToTransform`]
+##### `n5vToTransform`
 
 Adds a canonical transform object from n5 viewer metadata dialect.
 
