@@ -4,7 +4,7 @@ Translations are written in [jq](https://stedolan.github.io/jq). See the [jq man
 
 ### Practical examples
 
-## COSEM to canonical
+#### COSEM to canonical
 
 With multiscales:
 ```
@@ -24,7 +24,7 @@ uses:
 * [`addPaths`](https://github.com/saalfeldlab/n5-ij/blob/translation-metadata/src/main/resources/n5.jq#L15)
 * [`addAllMultiscales`](https://github.com/saalfeldlab/n5-ij/blob/translation-metadata/src/main/resources/n5.jq#L181)
 
-## N5Viewer to canonical
+#### N5Viewer to canonical
 
 With multiscales:
 ```
@@ -44,7 +44,7 @@ uses:
 * [`n5vToTransform`](https://github.com/saalfeldlab/n5-ij/blob/translation-metadata/src/main/resources/n5.jq#L85)
 
 
-## N5Viewer and COSEM to canonical
+#### N5Viewer and COSEM to canonical
 
 ```
 include "n5";
@@ -55,7 +55,7 @@ addPaths |  walk (
 | addAlMultiscales
 ```
 
-## ImageJ to canonical
+#### ImageJ to canonical
 
 ```
 include "n5";
@@ -67,6 +67,30 @@ walk (
 uses:
 * [`ijToTransform`](https://github.com/saalfeldlab/n5-ij/blob/translation-metadata/src/main/resources/n5.jq#L172)
 
+#### Clear and set metadata
+
+Sets metadata for a single dataset (`"my/dataset"`), clearing any non-required.
+`clearAndSetMetadata` creates a canonical metadata object with intensity range, spatial calibration, and color information.
+
+```
+def clearAndSetMetadata: clearDatasetMetadata
+	| . + arrayUnitAxisToTransform( [4,0,0,0, 0,3,0,0, 0,0,2,0]; 
+	     "mm"; 
+	     axesFromLabels(["x","y","z"];"mm"))
+	| . + intensityRange( 42; 1412 ) 
+	| . + { "color" : rgbaColor( 0; 255; 0; 255 )};
+
+addPaths | getSubTree ("my/dataset") |= ( .attributes |= clearAndSetMetadata)
+```
+
+uses [built in functions](https://github.com/saalfeldlab/n5-imglib2/blob/cf9afee77cae636b768dbbf6ac3f3d7ee7ebb304/src/main/resources/n5.jq):
+* [`addPaths`](#addpaths)
+* [`arrayUnitAxisToTransform`](#arrayunitaxistotransform)
+* [`axesFromLabels`](#axesfromlabels)
+* [`intensityRange`](#intensityrange)
+* [`rgbaColor`](#rgbacolor)
+* [`getSubTree`](#getsubtree)
+* [`clearDatasetMetadata`](#cleardatasetmetadata)
 
 ### Tutorial
 
