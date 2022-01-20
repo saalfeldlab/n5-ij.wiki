@@ -382,7 +382,7 @@ Output:
 See the [Ome-Ngff v0.3 specification](https://ngff.openmicroscopy.org/0.3/).
 
 
-##### [`isOmeNgffMultiscale`] (https://github.com/saalfeldlab/n5-ij/blob/translation-metadata/src/main/resources/n5.jq#L189)
+##### [`isOmeNgffMultiscale`](https://github.com/saalfeldlab/n5-ij/blob/translation-metadata/src/main/resources/n5.jq#L189)
 
 Returns true when called from a tree node that has metadata in the OME-NGFF multiscale metadata.
 
