@@ -1,5 +1,3 @@
-# Notes 
-From 2021-11-22 Saalfeld lab meeting.
 
 ## Named Spaces
 
