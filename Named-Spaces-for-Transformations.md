@@ -7,6 +7,35 @@ From 2021-11-22 Saalfeld lab meeting.
 * There is a default named space for "raw" data
 * Do we allow a named space to be (S \cross T) where S and T are named spaces?
 
+### Examples
+
+```json
+{
+"name": "raw", 
+"axes": [{"name": "dim_0"}, {"name": "dim_1"}, {"name": "dim_2"}]
+}
+```
+
+```json
+{
+"name": "physical", 
+"axes": [
+  {"name": "z", "type": "space", "unit": "micrometer"}, 
+  {"name": "y", "type": "space", "unit": "micrometer"},
+  {"name": "x", "type": "space", "unit": "micrometer"}]
+}
+```
+
+```json
+{
+"name": "template", 
+"axes": [
+  {"name": "template_z", "type": "space", "unit": "micrometer"}, 
+  {"name": "template_y", "type": "space", "unit": "micrometer"},
+  {"name": "template_x", "type": "space", "unit": "micrometer"}]
+}
+```
+
 ## Transforms
 
 * A transformation's inputs are points in one named space, and its outputs are points in another
@@ -15,6 +44,28 @@ From 2021-11-22 Saalfeld lab meeting.
 * Transforms should have an id (and/or name).
   * Likely should allow referencing of transformations
   * already need this if we store transform parameters as binary data in ngff datasets for precision purposes
+
+### Examples
+
+```json
+{
+"type": "scale",
+"scale" : [1.1, 1.1, 2.2],
+"name": "to_physical",
+"source_space" : "raw",
+"destination_space" : "physical"
+}
+```
+
+```json
+{
+"type": "displacement_field",
+"path" : "registration/transform",
+"name": "to_template",
+"source_space" : "physical",
+"destination_space" : "template"
+}
+```
 
 ### Applying transforms and order
 
