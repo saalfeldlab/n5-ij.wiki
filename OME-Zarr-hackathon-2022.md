@@ -12,7 +12,6 @@ Main idea:
 * A "space" is a set of "axes"
 * A "coordinateTransform" is a function from one space to another.
 
-
 Identify some relevant use cases to show why this is a useful idea, and as a guide to specify it.
 Here are a few:
 * "raw" / "array" space (discrete)
@@ -21,7 +20,10 @@ Here are a few:
 * lower-res to higher-res in a multiscale pyramid
 
 Some open questions
-* what are good defaults?
+* What is the right place to store transforms and spacing?
+  * transforms may need to know about many spaces corresponding to different datasets
+  * first thought is to keep them together in one central place
+* what are good defaults / assumptions ?
 * Should implementations be able to handle implicit concatenation
   * if there are two transforms specified: `T: A -> B` and `S: B -> C`, is `ST: A -> C` understood to exist implicitly?
 
