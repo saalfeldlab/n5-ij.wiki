@@ -34,3 +34,10 @@ Many transform types I initially proposed [here](https://github.com/saalfeldlab/
 * Consider adding new types not in that list?
   * This is more a question for the broader community
 * Consider use cases, stories, and examples for proposed transform types.
+
+## Implementation
+
+* Start implementing in imglib2 / bdv
+  * look for volunteers for a python implementation
+* Look again at sharing implementation between MoBIE + N5-viewer
+  * Talk with Tobias + Tischi + Constantin about what repo might be an appropriate location for this
