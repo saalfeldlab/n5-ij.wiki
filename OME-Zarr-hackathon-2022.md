@@ -23,7 +23,7 @@ Some open questions
 * What is the right place to store transforms and spacing?
   * transforms may need to know about many spaces corresponding to different datasets
   * first thought is to keep them together in one central place'
-  * application specific - Saalfedl
+  * application specific - Saalfeld
 * what are good defaults / assumptions ?
 * Should implementations be able to handle implicit concatenation
   * if there are two transforms specified: `T: A -> B` and `S: B -> C`, is `ST: A -> C` understood to exist implicitly?
