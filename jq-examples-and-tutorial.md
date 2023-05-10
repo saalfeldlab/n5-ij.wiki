@@ -93,13 +93,6 @@ jq '.one |= [.] + ["one","i"] | .one | .[1]' obj.json
 jq '.one |= [.] + ["one","i"] | .one[1]' obj.json
 ```
 
-### map_values and object merging
-                                                                                                                                                               
-```
-jq '.[0] | map_values({decimal: .} )' obj.json
-jq -s '(.[0] | map_values({decimal: .} )) * .[1]' obj.json obj_obj.json
-```
-
 ### map, select, group_by
 
 and conditionals
@@ -119,6 +112,13 @@ select; arrays vs streams
 ```
 jq -n '[range(20)] | map( select( . % 3 == 0 ))'
 jq -n 'range(20) | select( . % 3 == 0 )'
+```
+
+### map_values and object merging
+                                                                                                                                                               
+```
+jq '.[0] | map_values({decimal: .} )' obj.json
+jq -s '(.[0] | map_values({decimal: .} )) * .[1]' obj.json obj_obj.json
 ```
 
 ### functions and variables
