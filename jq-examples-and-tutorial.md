@@ -3,7 +3,7 @@ https://jqplay.org/
 ### example data
 
 <details>
-<summary>arr.json</summary>
+<summary>arr.json</summary>https://github.com/saalfeldlab/n5-ij/wiki/jq-examples-and-tutorial/_edit
 
 ```json
 [0,1,2,3,4]
@@ -93,7 +93,7 @@ jq '.one |= [.] + ["one","i"] | .one | .[1]' obj.json
 jq '.one |= [.] + ["one","i"] | .one[1]' obj.json
 ```
 
-### object merging
+### map_values and object merging
                                                                                                                                                                
 ```
 jq '.[0] | map_values({decimal: .} )' obj.json
