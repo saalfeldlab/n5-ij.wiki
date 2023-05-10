@@ -24,6 +24,34 @@ https://jqplay.org/
 
 </details>
 
+<details>
+<summary>obj_obj.json</summary>
+
+```json
+{
+    "one" : {
+        "roman" : "i",
+        "primes" : []
+    },
+    "two" : {
+        "roman" : "ii",
+        "primes" : [2]
+    },
+    "twelve" : {
+        "roman" : "xii",
+        "primes" : [2,2,3]
+    },
+    "sixty" : {
+        "decimal" : 60,
+        "roman" : "xii",
+        "primes" : [2,2,3,5]
+    }
+}
+
+```
+
+</details>
+
 ### basics
 
 Index and slice an array
@@ -63,6 +91,13 @@ jq -n '["hello","world"] | join("_")'
 jq '.one = [1,"one","i"]' obj.json
 jq '.one |= [.] + ["one","i"] | .one | .[1]' obj.json
 jq '.one |= [.] + ["one","i"] | .one[1]' obj.json
+```
+
+### object merging
+                                                                                                                                                               
+```
+jq '.[0] | map_values({decimal: .} )' obj.json
+jq -s '(.[0] | map_values({decimal: .} )) * .[1]' obj.json obj_obj.json
 ```
 
 ### map, select, group_by
