@@ -46,7 +46,7 @@ Example
   * specifies the resolution of the highest resolution (i.e., if present, its value should be identical for all scale levels)
 * `offset`: `number[]`
   * physical translation (see Physical space)
-* `downsamplingFactors`: `number[]`
+* `downsamplingFactors`: (Optional) `number[]`
   * factors by which the image is downsampled (see Downsampling)
 
 ## COSEM
