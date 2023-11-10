@@ -16,6 +16,17 @@ The channel groups (`c#`) MUST NOT contain arrays not matching `s#`.
 <details>
 <summary>Valid example hierarchies</summary>
 
+A prototypical single-channel image
+```
+<pre>
+.                             
+│
+└── c0
+    ├── s0
+    ├── s1
+    └── s2
+```
+
 A prototypical multi-channel image
 ```
 <pre>
@@ -29,6 +40,37 @@ A prototypical multi-channel image
     ├── s0
     ├── s1
     └── s2
+```
+
+Scale levels need to be "sequential," i.e. scale levels MAY be "missing."
+```
+<pre>
+.                             
+│
+└── c0
+    ├── s0
+    └── s5
+```
+
+Channels may be children of some other group
+```
+<pre>
+.                             
+│
+├── image
+|    ├── c0
+|    │   ├── s0
+|    │   └── s2
+|    └── c1
+|        ├── s0
+|        ├── s1
+|        └── s3
+|
+└── segmentation
+     └── c0
+         ├── s0
+         ├── s1
+         └── s2
 ```
 
 </details>
