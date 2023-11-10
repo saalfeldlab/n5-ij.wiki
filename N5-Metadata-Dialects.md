@@ -6,9 +6,71 @@ This page contains a list and description of known n5 metadata dialects.
 
 The n5-viewer metadata style is briefly described [here](https://github.com/saalfeldlab/n5-viewer).
 
+### Hierarchy properties
+
+Datasets (arrays) MUST be named `s#` with an immediate parent group called `c#`, where
+`#` is a non-negative integer `0,1,2,...`.  The `s#` refer to levels of a multiscale pyramid,
+and the `c#` refer to channels of a multi-channel or multi-color image.
+The channel groups (`c#`) MUST NOT contain arrays not matching `s#`.
+
+<details>
+<summary>Valid example hierarchies</summary>
+
+A prototypical multi-channel image
+```
+<pre>
+.                             
+│
+├── c0
+│   ├── s0
+│   ├── s1
+│   └── s2
+└── c1
+    ├── s0
+    ├── s1
+    └── s2
+```
+
+</details>
+
+
+<details>
+<summary>Invalid example hierarchies</summary>
+
+Datasets (scale levels) MUST be direct children of a channel group:
+```
+<pre>
+.                             
+│
+└── s0
+```
+
+```
+<pre>
+.                             
+│
+└── Othello
+    ├── s0
+    └── s1
+```
+
+Channels MUST NOT contain arrays that are NOT named `s#`:
+```
+<pre>
+.                             
+│
+└── c0
+    ├── s0
+    ├── Iago
+    └── s2
+```
+
+
+</details>
+
 ### Dataset-level attributes 
 
-Datasets may contain a `pixelResolution` field that is either
+Arrays MUST be 2, 3, or 4 dimensional. Datasets may contain a `pixelResolution` field that is either
 ```json
 "pixelResolution": {
    "unit": "um",
