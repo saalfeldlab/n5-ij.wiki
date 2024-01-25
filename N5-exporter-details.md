@@ -1,4 +1,45 @@
-# Behavior of "overwrite" in exporter 
+# Multi-scale pyramids
+
+## How many scale levels will be created
+
+The number of scale levels is determined by the image size and specified block size.
+The exporter will downsample an image only if the block size is striclty smaller than 
+the image size in every dimension.
+
+### Example 1
+
+If image size is `100 x 100 x 100` and the block size is `100 x 100 x 100`
+will write one scale level because the whole image fits into one block
+at the first scale level.
+
+### Example 2
+
+If image size is `100 x 100 x 100` and the block size is `64 x 64 x 64`
+will write two scale levels: The first scale level will have a `2 x 2 x 2` grid
+of blocks.
+
+### Example 3
+
+If image size is `100 x 100 x 32` and the block size is `64 x 64 x 64`
+will write one scale level because the third dimension of the image is
+smaller than the third dimension of the block.
+
+## Downsampling
+
+The N5 exporter always downsamples images by factors of two in all dimensions.
+There are two downsampling methods:
+
+### Sample
+
+N5 will take even-indexed samples and discard odd-indexed samples along
+each dimension.
+
+### Averaging
+
+N5 will average adjacent samples along each dimension. This results in a
+"half-pixel" shift, which will be reflected in the metadata.
+
+# Overwriting
 
 ## Warning the user
 
@@ -27,7 +68,7 @@ This warns the user about overwriting because when writing N5Viewer metadata, th
 write the full resolution level of the multiscale pyramid at location `/data/s0`, but an array
 already exists at that location.
 
-## Overwriting behavior
+## Overwriting removes existing data
 
 If the user decides to overwite data the N5 exporter will completely (array data and metadata)
 remove any groups that cause conflicts before writing the new data.
