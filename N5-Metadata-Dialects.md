@@ -133,7 +133,7 @@ Datasets may contain a `downsamplingFactors` field.
 
 ## BigCat
 
-This metadata specification is used by [BigCat](https://github.com/saalfeldlab/bigcat), the predecessor to [Paintera](https://github.com/saalfeldlab/paintera).
+This legacy metadata specification is used by [BigCat](https://github.com/saalfeldlab/bigcat), the predecessor to [Paintera](https://github.com/saalfeldlab/paintera).  The Fiji plugin can open this meta-data standard, but it is not supported for Export, so nobody feels encouraged to use it again:
 
 Example
 ```json
@@ -229,7 +229,7 @@ This standard does not support multiscale datasets.
 * `properties`: `object`
     * the image's properties (see [ImagePlus.getProperties](https://imagej.nih.gov/ij/developer/api/ij/ij/measure/Calibration.html#getProperties()))
 
-## Ome-Ngff
+## OME-NGFF
 
 This information refers to [Version 0.3 of the ome-ngff specification](https://ngff.openmicroscopy.org/0.3/).o
 
